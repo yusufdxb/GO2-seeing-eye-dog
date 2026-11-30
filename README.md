@@ -7,11 +7,11 @@
 
 # GO2 Seeing-Eye Dog
 
-**A ROS 2 stack that lets a blind or low-vision user call a Unitree GO2 quadruped across a room by speaking to it, and have the robot work out who called, where that person is standing, and walk to them.**
+**A ROS 2 stack for recalling a Unitree GO2 quadruped by voice: it estimates the bearing of the speaker, detects people, grounds the caller among them, and sends a Nav2 goal to that person.**
 
-A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the dog back, the dog finds them by voice, not by an app or a joystick. A quadruped that needs a phone screen or a controller to be recalled is useless to the person it was bought for. That is the specific gap this repository closes: the recall half of the interaction, running on the real robot rather than in simulation, using only the microphones and the RGB-D camera the robot carries.
+A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the dog back, the dog finds them by voice, not by an app or a joystick. A quadruped that needs a phone screen or a controller to be recalled is of little use to a blind or low-vision user. This repository covers the recall half of the interaction on the GO2 hardware path, using only the microphones and the RGB-D camera the robot carries.
 
-This repository is the hardware path. It is not the simulation workspace, and it does not contain a full autonomy state machine.
+This repository is the hardware path for recall. Simulation lives in a separate workspace.
 
 ## One interaction, end to end
 
@@ -40,30 +40,37 @@ flowchart LR
   NAV --> GAIT[Gait controller]
 ```
 
-The dashed arrow is deliberate. The safety monitor publishes alerts, but no behavior-tree condition node currently hard-gates motion on them. That is the most important open item in this repository.
+The dashed arrow marks an advisory connection: the safety monitor publishes alerts on `/go2/safety_alert` (see Limitations).
 
-## Status
+## Validation
 
-Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. Split by what has actually been run, not by what exists.
+Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. Numbers quoted in this README are default parameter values in the source.
 
-| Capability | Implemented | Unit-tested | Validated on the robot |
-|---|---|---|---|
-| Audio bearing (GCC-PHAT) | Yes | Yes | No, thresholds are mic- and mount-specific |
-| Voice command parsing (Whisper) | Yes | Yes | No |
-| NeMo ASR bridge | Yes | No | No |
-| Person detection (YOLOv8 + depth back-projection) | Yes, stock `yolov8n` weights | No | No |
-| Intent grounding and fusion | Yes | Yes | No |
-| Safety monitor (stairs, drops, obstacles) | Yes | No | No |
-| Gait controller (C++ lifecycle node) | Yes, CI build passing | No | No |
-| Nav2 params and recovery behavior tree | Configured | No | No |
-| Safety alerts hard-gating motion | **No**, alerts are advisory | n/a | n/a |
-| `follow` and `help` commands | Parsed and published, **not consumed** downstream | n/a | n/a |
-| Guiding or leading the user | **Not implemented**, this repo recalls the robot, it does not walk the user anywhere | n/a | n/a |
-| End-to-end recall on hardware | In progress, live sensor TF and Nav2 runtime pending | n/a | No |
+| Component | Evidence | Environment |
+|---|---|---|
+| Audio bearing (GCC-PHAT) | Implemented, unit-tested (32 unit tests pass across `go2_audio_perception`, `go2_voice_commander`, `go2_intent_grounding`, `evaluation`) | Local workstation |
+| Voice command parsing (Whisper) | Implemented, unit-tested | Local workstation |
+| NeMo ASR bridge | Implemented | Source in this repo |
+| Person detection (YOLOv8 + depth back-projection) | Implemented with stock `yolov8n` weights | Source in this repo |
+| Intent grounding and fusion | Implemented, unit-tested | Local workstation |
+| Safety monitor (stairs, drops, obstacles) | Implemented | Source in this repo |
+| Gait controller (C++ lifecycle node) | Implemented, CI build passing | CI |
+| Nav2 params and recovery behavior tree | Configured | Config files in `go2_navigation` |
 
-32 unit tests pass locally (`go2_audio_perception`, `go2_voice_commander`, `go2_intent_grounding`, `evaluation`). Every number quoted above is a default parameter value in the source, not a measured field result. Nothing in this repository has a published accuracy or latency measurement on the real robot yet.
+## Limitations
 
-A custom four-class perception model (owner, wrist marker, phone marker, follow marker) is specified in [DATA.md](DATA.md), but the dataset is still being collected and the shipped default is stock YOLOv8.
+- Safety alerts are advisory: no behavior-tree condition node gates motion on `/go2/safety_alert`.
+- `follow` and `help` commands are parsed and published, and no downstream node consumes them.
+- This repository recalls the robot to the caller. Guiding the user is outside its scope.
+- Accuracy and latency measurements on the real robot are not published yet. Live sensor TF and Nav2 runtime for end-to-end recall are still being integrated.
+- Audio thresholds and hazard thresholds depend on the microphone chain and mounting, so they are not portable constants.
+- Camera streams are subscribed with `BEST_EFFORT`; camera-info QoS compatibility needs runtime verification against the actual driver.
+
+## Roadmap
+
+- Gate Nav2 motion on safety alerts.
+- Run end-to-end recall on the GO2 with live sensor TF and Nav2.
+- Train the custom four-class perception model (owner, wrist marker, phone marker, follow marker) specified in [DATA.md](DATA.md), replacing the stock YOLOv8 default.
 
 ## Repository Layout
 
@@ -96,7 +103,7 @@ docs/                   Architecture, debugging, ROS graph, release docs
 ./scripts/bootstrap.sh
 ```
 
-If `rosdep` or ROS 2 is missing, the bootstrap script will say so instead of pretending the environment is complete.
+If `rosdep` or ROS 2 is missing, the bootstrap script reports what is missing.
 
 ## Build
 
@@ -142,7 +149,7 @@ LOG_LEVEL=debug ./scripts/run.sh
 USE_SIM=true ./scripts/run.sh
 ```
 
-`USE_SIM=true` now fails fast on purpose. This repo does not package a simulator path, and pretending otherwise is how robotics repos rot.
+`USE_SIM=true` fails fast on purpose, because the simulator path lives in a separate workspace.
 
 ## Troubleshooting
 
@@ -158,11 +165,6 @@ USE_SIM=true ./scripts/run.sh
   inspect `/go2/safety_state` and confirm depth values are nonzero and in millimeters.
 - Voice command quality is poor:
   retune `energy_threshold` for the actual microphone chain and ambient noise level.
-
-## Operational Notes
-
-- Camera streams are subscribed with `BEST_EFFORT`; camera-info QoS compatibility still needs runtime verification against the actual driver.
-- Audio thresholds and hazard thresholds are hardware- and mounting-dependent. Do not treat them as portable constants.
 
 ## Audio Compatibility
 

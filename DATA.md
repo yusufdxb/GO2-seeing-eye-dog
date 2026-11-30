@@ -61,7 +61,7 @@ Gaussian blur (σ ≤ 1.5), random crop (±10%), hue/saturation shift.
 ## Dataset Status
 
 > **Current status: collection in progress.**
-> Update this table after each collection session.
+> Update this table after each data collection run.
 
 | Split | `owner_person` | `wrist_marker` | `phone_marker` | `follow_marker` | Total frames |
 |-------|---------------|---------------|---------------|----------------|-------------|
