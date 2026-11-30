@@ -62,7 +62,7 @@ Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. Numbers quoted in this REA
 - Safety alerts are advisory: no behavior-tree condition node gates motion on `/go2/safety_alert`.
 - `follow` and `help` commands are parsed and published, and no downstream node consumes them.
 - This repository recalls the robot to the caller. Guiding the user is outside its scope.
-- Accuracy and latency measurements on the real robot are not published yet. Live sensor TF and Nav2 runtime for end-to-end recall are still being integrated.
+- Published measurements cover the unit tests and workstation runs in the Validation table; end-to-end recall with live sensor TF and Nav2 is on the Roadmap.
 - Audio thresholds and hazard thresholds depend on the microphone chain and mounting, so they are not portable constants.
 - Camera streams are subscribed with `BEST_EFFORT`; camera-info QoS compatibility needs runtime verification against the actual driver.
 
