@@ -7,9 +7,9 @@
 
 # GO2 Seeing-Eye Dog
 
-**A ROS 2 stack for recalling a Unitree GO2 quadruped by voice: it estimates the bearing of the speaker, detects people, grounds the caller among them, and sends a Nav2 goal to that person.**
+**A ROS 2 stack for recalling a Unitree GO2 quadruped by voice: components that estimate the bearing of the speaker, detect people, ground the caller among them, and send a Nav2 goal to that person, implemented and unit-tested.**
 
-A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the dog back, the dog finds them by voice, not by an app or a joystick. A quadruped that needs a phone screen or a controller to be recalled is of little use to a blind or low-vision user. This repository covers the recall half of the interaction on the GO2 hardware path, using only the microphones and the RGB-D camera the robot carries.
+A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the guide dog back, it finds them by voice, not by an app or a joystick. A quadruped that needs a phone screen or a controller to be recalled is of little use to a blind or low-vision user. This repository covers the recall half of the interaction on the GO2 hardware path, using only the microphones and the RGB-D camera the robot carries.
 
 This repository is the hardware path for recall. Simulation lives in a separate workspace.
 
@@ -44,7 +44,7 @@ The dashed arrow marks an advisory connection: the safety monitor publishes aler
 
 ## Validation
 
-Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. Numbers quoted in this README are default parameter values in the source.
+Target platform: Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. The evidence below is unit tests, CI and source on a local workstation. Numbers quoted in this README are default parameter values in the source.
 
 | Component | Evidence | Environment |
 |---|---|---|
@@ -62,7 +62,7 @@ Unitree GO2 EDU with an onboard Jetson, ROS 2 Humble. Numbers quoted in this REA
 - Safety alerts are advisory: no behavior-tree condition node gates motion on `/go2/safety_alert`.
 - `follow` and `help` commands are parsed and published, and no downstream node consumes them.
 - This repository recalls the robot to the caller. Guiding the user is outside its scope.
-- Published measurements cover the unit tests and workstation runs in the Validation table; end-to-end recall with live sensor TF and Nav2 is on the Roadmap.
+- Evidence covers the 32 unit tests and the CI build in the Validation table; end-to-end recall with live sensor TF and Nav2 is on the Roadmap.
 - Audio thresholds and hazard thresholds depend on the microphone chain and mounting, so they are not portable constants.
 - Camera streams are subscribed with `BEST_EFFORT`; camera-info QoS compatibility needs runtime verification against the actual driver.
 
