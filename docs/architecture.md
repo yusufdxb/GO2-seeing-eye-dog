@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains the real-hardware sensing, intent-grounding, navigation configuration, and bringup path for the GO2 seeing-eye-dog project. It is not a simulator repo and it does not currently contain a packaged full autonomy state machine.
+This repository contains the real-hardware sensing, intent-grounding, navigation configuration, and bringup path for the GO2 seeing-eye-dog project. Simulation lives in a separate workspace.
 
 ## Packages
 

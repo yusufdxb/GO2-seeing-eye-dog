@@ -15,7 +15,9 @@
 - Depth-based hazard logic assumes forward-facing camera mounting and roughly level camera pitch.
 - DDS discovery, multicast, and network-interface behavior are environment-dependent and have not been fully documented by the code alone.
 
-## What Is Not Verified Here
+## Limitations
+
+To be measured on the target hardware:
 
 - Real hardware timing under CPU contention.
 - End-to-end voice plus navigation latency on the target Jetson or onboard compute.
