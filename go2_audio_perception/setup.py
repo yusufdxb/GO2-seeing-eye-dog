@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='Yusuf Guenena',
     maintainer_email='yusuf.a.guenena@gmail.com',
-    description='Audio perception node for GO2 seeing-eye dog.',
+    description='Audio perception node for the Robotic Guide Dog.',
     license='MIT',
     entry_points={
         'console_scripts': [

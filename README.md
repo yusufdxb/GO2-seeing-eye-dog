@@ -5,7 +5,9 @@
 </picture>
 </p>
 
-# GO2 Seeing-Eye Dog
+# Robotic Guide Dog: Assistive Autonomy
+
+This repository keeps its earlier name, GO2-seeing-eye-dog.
 
 **A ROS 2 stack for recalling a Unitree GO2 quadruped by voice: components that estimate the bearing of the speaker, detect people, ground the caller among them, and send a Nav2 goal to that person, implemented and unit-tested.**
 

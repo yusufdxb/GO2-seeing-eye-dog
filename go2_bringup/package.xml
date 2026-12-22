@@ -3,7 +3,7 @@
 <package format="3">
   <name>go2_bringup</name>
   <version>1.0.0</version>
-  <description>Launch files to bring up the full GO2 Seeing-Eye Dog stack.</description>
+  <description>Launch files to bring up the full Robotic Guide Dog stack.</description>
 
   <maintainer email="yusuf.a.guenena@gmail.com">Yusuf Guenena</maintainer>
   <license>MIT</license>

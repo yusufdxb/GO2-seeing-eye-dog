@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Speaker Identification Evaluation — GO2 Seeing-Eye Dog
+Speaker Identification Evaluation: Robotic Guide Dog
 =======================================================
 Computes Equal Error Rate (EER) and Detection Error Tradeoff (DET) curve
 for the speaker identification component of the identity-gating pipeline.

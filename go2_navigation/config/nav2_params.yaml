@@ -1,4 +1,4 @@
-# Nav2 Parameters for GO2 Seeing-Eye Dog
+# Nav2 Parameters for the Robotic Guide Dog
 # Conservative costmaps tuned for assistive / safety-critical navigation.
 # Key differences from standard mobile robot config:
 #   - Larger inflation radius (extra clearance for human companion)

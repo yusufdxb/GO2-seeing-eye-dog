@@ -16,7 +16,7 @@ setup(
     zip_safe=True,
     maintainer='Yusuf Guenena',
     maintainer_email='yusuf.a.guenena@gmail.com',
-    description='Bringup launch files for GO2 seeing-eye dog.',
+    description='Bringup launch files for the Robotic Guide Dog.',
     license='MIT',
     entry_points={
         'console_scripts': [],

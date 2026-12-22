@@ -3,7 +3,7 @@
 <package format="3">
   <name>go2_navigation</name>
   <version>1.0.0</version>
-  <description>Nav2 configuration and launch files for the GO2 Seeing-Eye Dog.</description>
+  <description>Nav2 configuration and launch files for the Robotic Guide Dog.</description>
 
   <maintainer email="yusuf.a.guenena@gmail.com">Yusuf Guenena</maintainer>
   <license>MIT</license>
