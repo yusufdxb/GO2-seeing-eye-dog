@@ -2,7 +2,7 @@
 
 A **ROS 2 C++ Lifecycle Node** implementing a real-time gait state machine
 for the Unitree GO2 quadruped. Part of the
-[GO2 Seeing-Eye Dog](https://github.com/yusufdxb/GO2-seeing-eye-dog) project.
+[Robotic Guide Dog](https://github.com/yusufdxb/GO2-seeing-eye-dog) project.
 
 ![C++](https://img.shields.io/badge/C++-17-blue)
 ![ROS2](https://img.shields.io/badge/ROS_2-Humble-blue)

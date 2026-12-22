@@ -1,4 +1,4 @@
-# Dataset: GO2 Seeing-Eye Dog
+# Dataset: Robotic Guide Dog
 
 Documents the dataset collection protocol, annotation approach, and class breakdown
 for the custom YOLOv8 perception model used in this project.

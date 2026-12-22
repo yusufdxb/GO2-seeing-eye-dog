@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Synthetic EER Evaluation — GO2 Seeing-Eye Dog Speaker ID
+Synthetic EER Evaluation: Robotic Guide Dog Speaker ID
 =========================================================
 Runs the EER pipeline from eval_speaker_id.py on synthetic speaker
 embeddings. This validates the evaluation infrastructure end-to-end
@@ -138,7 +138,7 @@ def plot_det_curve(
 
 
 def main() -> None:
-    print("GO2 Seeing-Eye Dog — Synthetic Speaker ID EER Evaluation")
+    print("Robotic Guide Dog: Synthetic Speaker ID EER Evaluation")
     print("=" * 58)
     print(
         "\nNote: Using synthetic ECAPA-TDNN-like embeddings (dim=192).\n"
